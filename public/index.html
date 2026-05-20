@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -22,7 +21,7 @@
       padding: 30px 40px;
       border-radius: 12px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      max-width: 650px;
+      max-width: 700px;
       width: 100%;
     }
     h2, h4 {
@@ -30,8 +29,18 @@
       margin-bottom: 15px;
       color: #333;
     }
-    input, textarea, button {
-      margin: 8px 0;
+    .section-box {
+      background: rgba(255,255,255,0.45);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(0,0,0,0.07);
+    }
+    .section-box h4 {
+      margin-top: 0;
+    }
+    input, textarea, button, select {
+      margin: 6px 0;
       padding: 10px;
       width: 100%;
       box-sizing: border-box;
@@ -47,7 +56,7 @@
     }
     textarea {
       resize: vertical;
-      min-height: 60px;
+      min-height: 55px;
     }
     button {
       background-color: #1bee08;
@@ -56,73 +65,128 @@
       cursor: pointer;
       border: none;
       border-radius: 8px;
-      font-size: 16px;
+      font-size: 15px;
       transition: background-color 0.3s;
     }
     button:hover {
-      background-color: #22ef07;
+      background-color: #11cc04;
+    }
+    .btn-add-peca {
+      background-color: #0a7ac7;
+      margin-bottom: 10px;
+    }
+    .btn-add-peca:hover {
+      background-color: #0961a0;
+    }
+    .btn-remover {
+      background-color: #e53935;
+      padding: 5px 10px;
+      width: auto;
+      font-size: 12px;
+      margin: 0;
+    }
+    .btn-remover:hover {
+      background-color: #b71c1c;
+    }
+    .btn-gerar {
+      background-color: #1bee08;
+      font-size: 16px;
+      margin-top: 10px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 20px;
-      font-size: 14px;
+      margin-top: 12px;
+      font-size: 13px;
     }
     table, th, td {
       border: 1px solid #ddd;
     }
     th, td {
-      padding: 8px;
+      padding: 7px 6px;
       text-align: center;
       color: #444;
     }
     th {
-      background-color: #f0f0f0;
+      background-color: #e8f5e9;
     }
     .totais {
-      margin-top: 15px;
+      margin-top: 12px;
       text-align: right;
     }
-    #totalGeral, #totalM2 {
+    .totais span {
       display: block;
       font-weight: bold;
-      font-size: 18px;
+      font-size: 16px;
       color: #222;
     }
+    .total-geral-final {
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      color: #1a5c10;
+      margin: 10px 0 16px 0;
+      background: rgba(255,255,255,0.5);
+      padding: 10px 16px;
+      border-radius: 8px;
+    }
+    .peca-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 8px;
+      align-items: start;
+      background: rgba(255,255,255,0.5);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+      border: 1px solid #c8e6c9;
+    }
+    .peca-row input, .peca-row textarea {
+      margin: 0;
+    }
+    .peca-row .btn-remover {
+      margin-top: 6px;
+      align-self: center;
+    }
+    .label-secao {
+      font-weight: bold;
+      font-size: 13px;
+      color: #555;
+      margin: 4px 0 2px 0;
+    }
     @media (max-width: 600px) {
-      .container {
-        padding: 20px 15px;
-        max-width: 100%;
-      }
-      input, textarea, button {
-        font-size: 16px;
-      }
-      .totais {
-        text-align: center;
-      }
+      .container { padding: 16px 10px; }
+      input, textarea, button { font-size: 15px; }
+      .peca-row { grid-template-columns: 1fr 1fr; }
+      .peca-row textarea { grid-column: 1 / -1; }
     }
   </style>
 </head>
 <body>
+<div class="container">
+  <h2>Orçamento de Pré-Moldados</h2>
 
-  <div class="container">
-    <h2>Orçamento de Pré-Moldados</h2>
-
+  <!-- DADOS DO CLIENTE -->
+  <div class="section-box">
     <h4>Dados do Cliente</h4>
     <input type="text" id="nomeCliente" placeholder="Nome do Cliente" />
     <input type="text" id="enderecoCliente" placeholder="Endereço" />
     <input type="tel" id="telefoneCliente" placeholder="Telefone" />
+  </div>
 
-    <h4>Adicionar Item</h4>
+  <!-- PRÉ-MOLDADOS (com m²) -->
+  <div class="section-box">
+    <h4>Pré-Moldados (por m²)</h4>
+    <p class="label-secao">Adicionar Item</p>
     <textarea id="descricao" placeholder="Descrição do produto"></textarea>
-    <input type="number" id="quantidade" placeholder="Quantidade" step="1" />
+    <input type="number" id="quantidade" placeholder="Quantidade" step="1" min="1" />
     <input type="number" id="tamanho" placeholder="Tamanho (m)" step="0.01" />
     <input type="number" id="largura" placeholder="Largura (m)" step="0.01" />
-    <input type="number" id="precoMetro" placeholder="Preço por m²" step="0.01" />
-    <button onclick="adicionarItem()">Adicionar Item</button>
+    <input type="number" id="precoM2" placeholder="Preço por m² (R$)" step="0.01" />
+    <button onclick="adicionarItemM2()">+ Adicionar Item</button>
 
-    <h4>Itens Adicionados</h4>
-    <table id="tabelaItens">
+    <p class="label-secao" style="margin-top:14px;">Itens Adicionados</p>
+    <table id="tabelaM2">
       <thead>
         <tr>
           <th>Descrição</th>
@@ -132,184 +196,314 @@
           <th>m²</th>
           <th>R$/m²</th>
           <th>Total</th>
+          <th></th>
         </tr>
       </thead>
       <tbody></tbody>
     </table>
-
     <div class="totais">
-      <span id="totalGeral">Total Geral: R$ 0.00</span>
-      <span id="totalM2">Total m²: 0.00 m²</span>
+      <span id="totalGeralM2">Total: R$ 0.00</span>
+      <span id="totalM2Geral" style="font-size:14px;color:#555;">Total m²: 0.00 m²</span>
     </div>
-
-    <button onclick="gerarPDF()">Gerar PDF</button>
   </div>
 
-  <script>
-    const itens = [];
+  <!-- PEÇAS AVULSAS (qtd × valor) -->
+  <div class="section-box">
+    <h4>Peças Avulsas (ex: Pregadeiras)</h4>
+    <button class="btn-add-peca" onclick="adicionarLinhaPeca()">+ Adicionar Peça</button>
+    <div id="linhasPecas"></div>
+    <div class="totais">
+      <span id="totalGeralPecas">Total: R$ 0.00</span>
+    </div>
+  </div>
 
-    function adicionarItem() {
-      const descricao = document.getElementById('descricao').value.trim();
-      const quantidade = parseInt(document.getElementById('quantidade').value);
-      const tamanho = parseFloat(document.getElementById('tamanho').value);
-      const largura = parseFloat(document.getElementById('largura').value);
-      const precoMetro = parseFloat(document.getElementById('precoMetro').value);
+  <!-- TOTAL GERAL COMBINADO -->
+  <div class="total-geral-final" id="totalFinal">Total Geral do Orçamento: R$ 0.00</div>
 
-      if (!descricao || !quantidade || !tamanho || !largura || !precoMetro) {
-        alert('Preencha todos os campos do item.');
-        return;
-      }
+  <button class="btn-gerar" onclick="gerarPDF()">📄 Gerar PDF</button>
+</div>
 
-      const metrosQuadrados = tamanho * largura;
-      const total = metrosQuadrados * precoMetro;
+<script>
+  const itensM2 = [];
+  const pecas = [];
 
-      const item = { descricao, quantidade, tamanho, largura, metrosQuadrados, precoMetro, total };
-      itens.push(item);
-      atualizarTabela();
-      limparCampos();
+  /* ===== PRÉ-MOLDADOS M² ===== */
+  function adicionarItemM2() {
+    const descricao = document.getElementById('descricao').value.trim();
+    const quantidade = parseInt(document.getElementById('quantidade').value);
+    const tamanho = parseFloat(document.getElementById('tamanho').value);
+    const largura = parseFloat(document.getElementById('largura').value);
+    const precoM2 = parseFloat(document.getElementById('precoM2').value);
+
+    if (!descricao || !quantidade || !tamanho || !largura || !precoM2) {
+      alert('Preencha todos os campos do item.');
+      return;
     }
 
-    function atualizarTabela() {
-      const tbody = document.querySelector('#tabelaItens tbody');
-      tbody.innerHTML = '';
-      let totalGeral = 0;
-      let totalM2 = 0;
+    const m2 = tamanho * largura;
+    const total = m2 * precoM2 * quantidade;
 
-      itens.forEach(item => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td>${item.descricao}</td>
-          <td>${item.quantidade}</td>
-          <td>${item.tamanho}</td>
-          <td>${item.largura}</td>
-          <td>${item.metrosQuadrados.toFixed(2)}</td>
-          <td>${item.precoMetro.toFixed(2)}</td>
-          <td>${item.total.toFixed(2)}</td>
-        `;
-        tbody.appendChild(row);
-
-        totalGeral += item.total;
-        totalM2 += item.metrosQuadrados;
-      });
-
-      document.getElementById('totalGeral').textContent = `Total Geral: R$ ${totalGeral.toFixed(2)}`;
-      document.getElementById('totalM2').textContent = `Total m²: ${totalM2.toFixed(2)} m²`;
-    }
-
-    function limparCampos() {
-      document.getElementById('descricao').value = '';
-      document.getElementById('quantidade').value = '';
-      document.getElementById('tamanho').value = '';
-      document.getElementById('largura').value = '';
-      document.getElementById('precoMetro').value = '';
-    }
-
-    async function gerarPDF() {
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF();
-
-  const nome = document.getElementById('nomeCliente').value.trim();
-  const endereco = document.getElementById('enderecoCliente').value.trim();
-  const telefone = document.getElementById('telefoneCliente').value.trim();
-
-  if (!nome || !endereco || !telefone) {
-    alert('Preencha os dados do cliente antes de gerar o PDF.');
-    return;
+    itensM2.push({ descricao, quantidade, tamanho, largura, m2, precoM2, total });
+    atualizarTabelaM2();
+    document.getElementById('descricao').value = '';
+    document.getElementById('quantidade').value = '';
+    document.getElementById('tamanho').value = '';
+    document.getElementById('largura').value = '';
+    document.getElementById('precoM2').value = '';
   }
 
-  const logoUrl = 'https://raw.githubusercontent.com/Matheusaraujo007/orcamento-system/main/img/premoldado.png';
-  const imgData = await loadImageToDataURL(logoUrl);
-
-  if (imgData) {
-    doc.addImage(imgData, 'PNG', 10, 5, 30, 12);
+  function removerItemM2(idx) {
+    itensM2.splice(idx, 1);
+    atualizarTabelaM2();
   }
 
-  doc.setFontSize(14);
-  doc.text('Orçamento de Pré-Moldados', 70, 20);
-  doc.setFontSize(11);
-  doc.text(`Cliente: ${nome}`, 10, 35);
-  doc.text(`Endereço: ${endereco}`, 10, 41);
-  doc.text(`Telefone: ${telefone}`, 10, 47);
+  function atualizarTabelaM2() {
+    const tbody = document.querySelector('#tabelaM2 tbody');
+    tbody.innerHTML = '';
+    let total = 0, totalM2 = 0;
 
-  const dataAgora = new Date();
-  const dataFormatada = dataAgora.toLocaleDateString('pt-BR');
-  const horaFormatada = dataAgora.toLocaleTimeString('pt-BR');
-  doc.text(`Data: ${dataFormatada}  Hora: ${horaFormatada}`, 10, 53);
+    itensM2.forEach((item, i) => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${item.descricao}</td>
+        <td>${item.quantidade}</td>
+        <td>${item.tamanho}</td>
+        <td>${item.largura}</td>
+        <td>${(item.m2 * item.quantidade).toFixed(2)}</td>
+        <td>${item.precoM2.toFixed(2)}</td>
+        <td>${item.total.toFixed(2)}</td>
+        <td><button class="btn-remover" onclick="removerItemM2(${i})">✕</button></td>
+      `;
+      tbody.appendChild(row);
+      total += item.total;
+      totalM2 += item.m2 * item.quantidade;
+    });
 
-  let y = 63;
-  doc.setFontSize(10);
-  doc.text('Descrição', 10, y);
-  doc.text('Qtd', 60, y);
-  doc.text('Tam.', 80, y);
-  doc.text('Larg.', 100, y);
-  doc.text('m²', 120, y);
-  doc.text('R$/m²', 140, y);
-  doc.text('Total', 165, y);
-  y += 6;
+    document.getElementById('totalGeralM2').textContent = `Total: R$ ${total.toFixed(2)}`;
+    document.getElementById('totalM2Geral').textContent = `Total m²: ${totalM2.toFixed(2)} m²`;
+    atualizarTotalFinal();
+  }
 
-  let totalGeral = 0;
-  let totalM2 = 0;
+  /* ===== PEÇAS AVULSAS ===== */
+  let pecaId = 0;
 
-  itens.forEach(item => {
-    if (y > 270) {
-      doc.addPage();
-      y = 20;
+  function adicionarLinhaPeca() {
+    const id = pecaId++;
+    const div = document.createElement('div');
+    div.className = 'peca-row';
+    div.id = `peca-${id}`;
+    div.innerHTML = `
+      <textarea placeholder="Descrição da peça" oninput="calcularPeca(${id})" style="grid-column:1/-1;min-height:40px;"></textarea>
+      <input type="number" placeholder="Quantidade" step="1" min="1" oninput="calcularPeca(${id})" data-field="qtd" />
+      <input type="number" placeholder="Valor unit. (R$)" step="0.01" oninput="calcularPeca(${id})" data-field="val" />
+      <div>
+        <div style="font-size:12px;color:#555;text-align:center;margin-bottom:4px;">Total</div>
+        <div id="totalPeca-${id}" style="font-weight:bold;text-align:center;font-size:14px;">R$ 0.00</div>
+        <button class="btn-remover" onclick="removerPeca(${id})" style="margin-top:6px;">✕ Remover</button>
+      </div>
+    `;
+    document.getElementById('linhasPecas').appendChild(div);
+    pecas.push({ id, descricao: '', qtd: 0, val: 0, total: 0 });
+  }
+
+  function calcularPeca(id) {
+    const div = document.getElementById(`peca-${id}`);
+    const textarea = div.querySelector('textarea');
+    const qtdInput = div.querySelector('[data-field="qtd"]');
+    const valInput = div.querySelector('[data-field="val"]');
+
+    const descricao = textarea.value.trim();
+    const qtd = parseFloat(qtdInput.value) || 0;
+    const val = parseFloat(valInput.value) || 0;
+    const total = qtd * val;
+
+    document.getElementById(`totalPeca-${id}`).textContent = `R$ ${total.toFixed(2)}`;
+
+    const peca = pecas.find(p => p.id === id);
+    if (peca) {
+      peca.descricao = descricao;
+      peca.qtd = qtd;
+      peca.val = val;
+      peca.total = total;
     }
-    doc.text(item.descricao, 10, y);
-    doc.text(String(item.quantidade), 60, y);
-    doc.text(String(item.tamanho), 80, y);
-    doc.text(String(item.largura), 100, y);
-    doc.text(item.metrosQuadrados.toFixed(2), 120, y);
-    doc.text(item.precoMetro.toFixed(2), 140, y);
-    doc.text(item.total.toFixed(2), 165, y);
-    y += 6;
+    atualizarTotalPecas();
+  }
 
-    totalGeral += item.total;
-    totalM2 += item.metrosQuadrados;
-  });
+  function removerPeca(id) {
+    const idx = pecas.findIndex(p => p.id === id);
+    if (idx !== -1) pecas.splice(idx, 1);
+    const el = document.getElementById(`peca-${id}`);
+    if (el) el.remove();
+    atualizarTotalPecas();
+  }
 
-  doc.setFontSize(12);
-  doc.setFont(undefined, "bold");
-  doc.text(`Total Geral: R$ ${totalGeral.toFixed(2)}`, 200, y + 10, { align: "right" });
-  doc.text(`Total m²: ${totalM2.toFixed(2)} m²`, 200, y + 20, { align: "right" });
-  doc.setFont(undefined, "normal");
+  function atualizarTotalPecas() {
+    const total = pecas.reduce((s, p) => s + p.total, 0);
+    document.getElementById('totalGeralPecas').textContent = `Total: R$ ${total.toFixed(2)}`;
+    atualizarTotalFinal();
+  }
 
-  // --- Observação fixa no PDF ---
-  y += 40; // espaço abaixo dos totais
-  doc.setFontSize(10);
-  doc.setTextColor(180, 0, 0); // vermelho suave para destaque
-  doc.text(
-    "Observação Importante:\n" +
-    "Em cada obra, os materiais de responsabilidade minha eu mesmo levo.\n" +
-    "Sempre levo material a mais para não atrapalhar o serviço do pedreiro.\n" +
-    "Porém, quando a laje é concretada, eu recolho todo o material que sobrar e que for meu.\n" +
-    "Agradeço pela compreensão.",
-    10,
-    y
-  );
-  doc.setTextColor(0, 0, 0); // volta cor normal
+  function atualizarTotalFinal() {
+    const totalM2 = itensM2.reduce((s, i) => s + i.total, 0);
+    const totalP = pecas.reduce((s, p) => s + p.total, 0);
+    document.getElementById('totalFinal').textContent =
+      `Total Geral do Orçamento: R$ ${(totalM2 + totalP).toFixed(2)}`;
+  }
 
-  doc.save(`orcamento-${nome.replaceAll(' ', '_')}.pdf`);
-}
+  /* ===== PDF ===== */
+  async function gerarPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
 
-    function loadImageToDataURL(url) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.crossOrigin = "Anonymous";
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          canvas.width = this.width;
-          canvas.height = this.height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(this, 0, 0);
-          resolve(canvas.toDataURL('image/png'));
-        };
-        img.onerror = function() {
-          resolve(null);
-        };
-        img.src = url;
+    const nome = document.getElementById('nomeCliente').value.trim();
+    const endereco = document.getElementById('enderecoCliente').value.trim();
+    const telefone = document.getElementById('telefoneCliente').value.trim();
+
+    if (!nome || !endereco || !telefone) {
+      alert('Preencha os dados do cliente antes de gerar o PDF.');
+      return;
+    }
+
+    const logoUrl = 'https://raw.githubusercontent.com/Matheusaraujo007/orcamento-system/main/img/premoldado.png';
+    const imgData = await loadImageToDataURL(logoUrl);
+    if (imgData) doc.addImage(imgData, 'PNG', 10, 5, 30, 12);
+
+    doc.setFontSize(14);
+    doc.text('Orçamento de Pré-Moldados', 70, 14);
+    doc.setFontSize(11);
+    doc.text(`Cliente: ${nome}`, 10, 28);
+    doc.text(`Endereço: ${endereco}`, 10, 34);
+    doc.text(`Telefone: ${telefone}`, 10, 40);
+
+    const dataAgora = new Date();
+    doc.text(`Data: ${dataAgora.toLocaleDateString('pt-BR')}  Hora: ${dataAgora.toLocaleTimeString('pt-BR')}`, 10, 46);
+
+    let y = 56;
+
+    /* --- Seção Pré-Moldados --- */
+    if (itensM2.length > 0) {
+      doc.setFontSize(11);
+      doc.setFont(undefined, 'bold');
+      doc.text('Pré-Moldados (por m²)', 10, y);
+      doc.setFont(undefined, 'normal');
+      y += 6;
+
+      doc.setFontSize(9);
+      doc.setFillColor(230, 245, 230);
+      doc.rect(10, y - 4, 190, 6, 'F');
+      doc.text('Descrição', 11, y);
+      doc.text('Qtd', 70, y);
+      doc.text('Tam.', 85, y);
+      doc.text('Larg.', 100, y);
+      doc.text('m²', 117, y);
+      doc.text('R$/m²', 132, y);
+      doc.text('Total (R$)', 158, y);
+      y += 6;
+
+      let totalSecaoM2 = 0;
+      let totalM2Sec = 0;
+
+      itensM2.forEach(item => {
+        if (y > 270) { doc.addPage(); y = 20; }
+        doc.text(item.descricao.substring(0, 35), 11, y);
+        doc.text(String(item.quantidade), 70, y);
+        doc.text(String(item.tamanho), 85, y);
+        doc.text(String(item.largura), 100, y);
+        doc.text((item.m2 * item.quantidade).toFixed(2), 117, y);
+        doc.text(item.precoM2.toFixed(2), 132, y);
+        doc.text(item.total.toFixed(2), 158, y);
+        y += 6;
+        totalSecaoM2 += item.total;
+        totalM2Sec += item.m2 * item.quantidade;
       });
+
+      doc.setFont(undefined, 'bold');
+      doc.text(`Subtotal m²: ${totalM2Sec.toFixed(2)} m²   Subtotal: R$ ${totalSecaoM2.toFixed(2)}`, 190, y + 4, { align: 'right' });
+      doc.setFont(undefined, 'normal');
+      y += 12;
     }
-  </script>
+
+    /* --- Seção Peças Avulsas --- */
+    const pecasValidas = pecas.filter(p => p.descricao && p.qtd > 0 && p.val > 0);
+    if (pecasValidas.length > 0) {
+      if (y > 250) { doc.addPage(); y = 20; }
+      doc.setFontSize(11);
+      doc.setFont(undefined, 'bold');
+      doc.text('Peças Avulsas', 10, y);
+      doc.setFont(undefined, 'normal');
+      y += 6;
+
+      doc.setFontSize(9);
+      doc.setFillColor(230, 245, 230);
+      doc.rect(10, y - 4, 190, 6, 'F');
+      doc.text('Descrição', 11, y);
+      doc.text('Qtd', 120, y);
+      doc.text('Valor Unit. (R$)', 140, y);
+      doc.text('Total (R$)', 175, y);
+      y += 6;
+
+      let totalSecaoPecas = 0;
+
+      pecasValidas.forEach(p => {
+        if (y > 270) { doc.addPage(); y = 20; }
+        doc.text(p.descricao.substring(0, 60), 11, y);
+        doc.text(String(p.qtd), 120, y);
+        doc.text(p.val.toFixed(2), 140, y);
+        doc.text(p.total.toFixed(2), 175, y);
+        y += 6;
+        totalSecaoPecas += p.total;
+      });
+
+      doc.setFont(undefined, 'bold');
+      doc.text(`Subtotal Peças: R$ ${totalSecaoPecas.toFixed(2)}`, 200, y + 4, { align: 'right' });
+      doc.setFont(undefined, 'normal');
+      y += 12;
+    }
+
+    /* --- Total Geral --- */
+    const totalM2Val = itensM2.reduce((s, i) => s + i.total, 0);
+    const totalPVal = pecas.reduce((s, p) => s + p.total, 0);
+    const totalFinal = totalM2Val + totalPVal;
+
+    if (y > 260) { doc.addPage(); y = 20; }
+    doc.setFontSize(13);
+    doc.setFont(undefined, 'bold');
+    doc.text(`TOTAL GERAL: R$ ${totalFinal.toFixed(2)}`, 200, y + 6, { align: 'right' });
+    doc.setFont(undefined, 'normal');
+    y += 20;
+
+    /* --- Observação --- */
+    if (y > 255) { doc.addPage(); y = 20; }
+    doc.setFontSize(9);
+    doc.setTextColor(180, 0, 0);
+    doc.text(
+      "Observação Importante:\n" +
+      "Em cada obra, os materiais de responsabilidade minha eu mesmo levo.\n" +
+      "Sempre levo material a mais para não atrapalhar o serviço do pedreiro.\n" +
+      "Porém, quando a laje é concretada, eu recolho todo o material que sobrar e que for meu.\n" +
+      "Agradeço pela compreensão.",
+      10, y
+    );
+    doc.setTextColor(0, 0, 0);
+
+    doc.save(`orcamento-${nome.replaceAll(' ', '_')}.pdf`);
+  }
+
+  function loadImageToDataURL(url) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'Anonymous';
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = this.width;
+        canvas.height = this.height;
+        canvas.getContext('2d').drawImage(this, 0, 0);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+  }
+</script>
 </body>
 </html>
