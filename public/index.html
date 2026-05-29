@@ -179,7 +179,7 @@
     <h4>Pré-Moldados (por m²)</h4>
     <p class="label-secao">Adicionar Item</p>
     <textarea id="descricao" placeholder="Descrição do produto"></textarea>
-    <input type="number" id="quantidade" placeholder="Quantidade" step="1" min="1" />
+    <input type="number" id="quantidade" placeholder="Quantidade (informativo)" step="1" min="1" />
     <input type="number" id="tamanho" placeholder="Tamanho (m)" step="0.01" />
     <input type="number" id="largura" placeholder="Largura (m)" step="0.01" />
     <input type="number" id="precoM2" placeholder="Preço por m² (R$)" step="0.01" />
@@ -241,7 +241,8 @@
     }
 
     const m2 = tamanho * largura;
-    const total = m2 * precoM2 * quantidade;
+    // Total = m² × preço/m² (quantidade NÃO entra no cálculo)
+    const total = m2 * precoM2;
 
     itensM2.push({ descricao, quantidade, tamanho, largura, m2, precoM2, total });
     atualizarTabelaM2();
@@ -269,14 +270,14 @@
         <td>${item.quantidade}</td>
         <td>${item.tamanho}</td>
         <td>${item.largura}</td>
-        <td>${(item.m2 * item.quantidade).toFixed(2)}</td>
+        <td>${item.m2.toFixed(2)}</td>
         <td>${item.precoM2.toFixed(2)}</td>
         <td>${item.total.toFixed(2)}</td>
         <td><button class="btn-remover" onclick="removerItemM2(${i})">✕</button></td>
       `;
       tbody.appendChild(row);
       total += item.total;
-      totalM2 += item.m2 * item.quantidade;
+      totalM2 += item.m2;
     });
 
     document.getElementById('totalGeralM2').textContent = `Total: R$ ${total.toFixed(2)}`;
@@ -409,12 +410,12 @@
         doc.text(String(item.quantidade), 70, y);
         doc.text(String(item.tamanho), 85, y);
         doc.text(String(item.largura), 100, y);
-        doc.text((item.m2 * item.quantidade).toFixed(2), 117, y);
+        doc.text(item.m2.toFixed(2), 117, y);
         doc.text(item.precoM2.toFixed(2), 132, y);
         doc.text(item.total.toFixed(2), 158, y);
         y += 6;
         totalSecaoM2 += item.total;
-        totalM2Sec += item.m2 * item.quantidade;
+        totalM2Sec += item.m2;
       });
 
       doc.setFont(undefined, 'bold');
